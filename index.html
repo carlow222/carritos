@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hand Racing AI</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- MediaPipe Hands -->
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
+</head>
+<body>
+    <!-- Fondo animado -->
+    <div class="bg-animation"></div>
+    
+    <!-- Menú Principal -->
+    <nav id="navbar">
+        <div class="logo">🏎️ Hand Racing AI</div>
+        <ul class="nav-links">
+            <li><a href="#inicio" class="nav-link active">Inicio</a></li>
+            <li><a href="#jugar" class="nav-link">Jugar</a></li>
+            <li><a href="#instrucciones" class="nav-link">Instrucciones</a></li>
+            <li><a href="#creditos" class="nav-link">Créditos</a></li>
+        </ul>
+    </nav>
+
+    <!-- Sección Inicio -->
+    <section id="inicio" class="section active">
+        <div class="hero">
+            <!-- Líneas de velocidad animadas -->
+            <div class="speed-lines">
+                <div class="speed-line"></div>
+                <div class="speed-line"></div>
+                <div class="speed-line"></div>
+                <div class="speed-line"></div>
+                <div class="speed-line"></div>
+            </div>
+            
+            <!-- Carretera animada de fondo -->
+            <div class="racing-road">
+                <div class="road-line"></div>
+                <div class="road-line"></div>
+                <div class="road-line"></div>
+            </div>
+            
+            <!-- Carro animado -->
+            <div class="hero-car">🏎️</div>
+            
+            <h1 class="glitch racing-title" data-text="HAND RACING AI">
+                <span class="racing-flag">🏁</span>
+                HAND RACING AI
+                <span class="racing-flag">🏁</span>
+            </h1>
+            <p class="subtitle racing-subtitle">
+                <span class="speed-text">⚡ VELOCIDAD MÁXIMA ⚡</span>
+                <br>
+                Controla tu carro con el poder de tus manos
+            </p>
+            
+            <!-- Estadísticas de racing -->
+            <div class="racing-stats">
+                <div class="racing-stat">
+                    <div class="stat-icon">🏆</div>
+                    <div class="stat-text">MODO CARRERA</div>
+                </div>
+                <div class="racing-stat">
+                    <div class="stat-icon">⚡</div>
+                    <div class="stat-text">ALTA VELOCIDAD</div>
+                </div>
+                <div class="racing-stat">
+                    <div class="stat-icon">🎮</div>
+                    <div class="stat-text">CONTROL GESTUAL</div>
+                </div>
+            </div>
+            
+            <button class="btn-neon racing-btn" onclick="navigateTo('jugar')">
+                <span class="btn-icon">🏁</span>
+                INICIAR CARRERA
+                <span class="btn-icon">🏁</span>
+            </button>
+            
+            <!-- Efecto de humo/escape -->
+            <div class="smoke-effect">
+                <div class="smoke"></div>
+                <div class="smoke"></div>
+                <div class="smoke"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Jugar -->
+    <section id="jugar" class="section">
+        <div class="game-container">
+            <h2>🎮 Zona de Juego</h2>
+            
+            <!-- Panel de estadísticas -->
+            <div class="stats-panel">
+                <div class="stat-item">
+                    <span class="stat-label">Puntuación</span>
+                    <span class="stat-value" id="score">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Velocidad</span>
+                    <span class="stat-value" id="speed">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Vidas</span>
+                    <span class="stat-value" id="lives">❤️❤️❤️</span>
+                </div>
+            </div>
+
+            <!-- Controles de cámara -->
+            <div class="camera-controls">
+                <button class="btn-camera" id="startCamera">📷 Activar Cámara</button>
+                <button class="btn-camera" id="startGame" disabled>🏁 Iniciar Juego</button>
+                <div class="status" id="status">Cámara desactivada</div>
+            </div>
+
+            <!-- Contenedor de cámara y canvas -->
+            <div class="game-area">
+                <div class="webcam-container">
+                    <video id="webcam" autoplay playsinline></video>
+                    <div class="prediction-label" id="predictionLabel">---</div>
+                </div>
+                <canvas id="gameCanvas"></canvas>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Instrucciones -->
+    <section id="instrucciones" class="section">
+        <div class="instructions-container">
+            <h2>📋 Instrucciones</h2>
+            <div class="instruction-cards">
+                <div class="card">
+                    <div class="card-icon">👈</div>
+                    <h3>Mano Izquierda</h3>
+                    <p>Mueve tu mano hacia la izquierda para girar el carro a la izquierda</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">✋</div>
+                    <h3>Mano Centro</h3>
+                    <p>Mantén tu mano en el centro para avanzar recto</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">👉</div>
+                    <h3>Mano Derecha</h3>
+                    <p>Mueve tu mano hacia la derecha para girar el carro a la derecha</p>
+                </div>
+            </div>
+            <div class="tips">
+                <h3>💡 Consejos</h3>
+                <ul>
+                    <li>Asegúrate de tener buena iluminación</li>
+                    <li>Mantén tu mano visible en la cámara</li>
+                    <li>Evita obstáculos para mantener tus vidas</li>
+                    <li>La velocidad aumenta con el tiempo</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Créditos -->
+    <section id="creditos" class="section">
+        <div class="credits-container">
+            <h2>🏆 Créditos</h2>
+            <div class="credit-content">
+                <p class="credit-item">🎨 Diseño y Desarrollo: Hand Racing AI Team</p>
+                <p class="credit-item">🤖 Tecnología: TensorFlow.js + Teachable Machine</p>
+                <p class="credit-item">🎮 Motor de Juego: JavaScript Canvas API</p>
+                <p class="credit-item">💜 Hecho con pasión y código</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Vapi AI Voice Assistant Widget -->
+    <vapi-widget
+        public-key="d9933223-df92-487c-adc9-c9e5a7339a57"
+        assistant-id="0107b003-1b3e-4892-865c-6d080380d68b"
+        mode="voice"
+        theme="dark"
+        base-bg-color="#000000"
+        accent-color="#14B8A6"
+        cta-button-color="#000000"
+        cta-button-text-color="#ffffff"
+        border-radius="large"
+        size="full"
+        position="bottom-right"
+        title="Ayudante bot"
+        start-button-text="Start"
+        end-button-text="End Call"
+        chat-first-message="Hey, How can I help you today?"
+        chat-placeholder="Type your message..."
+        voice-show-transcript="true"
+        consent-required="true"
+        consent-title="Terms and conditions"
+        consent-content="By clicking "Agree," and each time I interact with this AI agent, I consent to the recording, storage, and sharing of my communications with third-party service providers, and as otherwise described in our Terms of Service."
+        consent-storage-key="vapi_widget_consent">
+    </vapi-widget>
+    <script src="https://unpkg.com/@vapi-ai/client-sdk-react/dist/embed/widget.umd.js" async type="text/javascript"></script>
+
+    <script src="script.js"></script>
+</body>
+</html>
